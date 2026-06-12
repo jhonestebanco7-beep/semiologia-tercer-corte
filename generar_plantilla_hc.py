@@ -212,9 +212,33 @@ d.fill_box("Marcha",
            lines=2)
 
 # =====================================================================
-# 13. REFLEJOS
+# 13. SISTEMA CEREBELOSO / COORDINACION
 # =====================================================================
-d.h1("13. Reflejos")
+d.h1("13. Sistema cerebeloso (coordinacion)")
+d.h3("Coordinacion equilibratoria")
+d.fill_box("Estacion de pie y Romberg",
+           "De pie, pies juntos, brazos al frente; observa 30-60 s con ojos abiertos y luego cerrados. Inestable solo "
+           "al cerrar = Romberg + (propioceptivo); inestable en ambos = cerebeloso. Tambien pies en tandem (uno "
+           "delante del otro).", lines=2)
+d.fill_box("Marcha cerebelosa",
+           "Marcha normal, en tandem (talon-punta) y en circulo. Busca aumento de la base, zigzagueo, "
+           "lateropulsion o caidas hacia el lado de la lesion.", lines=2)
+d.h3("Coordinacion no equilibratoria")
+d.fill_box("Indice-nariz y talon-rodilla",
+           "Pide tocar tu dedo y luego su nariz (MMSS) y deslizar el talon por la espinilla contraria (MMII). Busca "
+           "dismetria (hipermetria), descomposicion del movimiento y temblor intencional.", lines=2)
+d.fill_box("Diadococinesia y prueba de rebote",
+           "Movimientos alternos rapidos (pronacion-supinacion, oposicion de dedos): lentitud/torpeza = "
+           "adiadococinesia. Rebote (Holmes): al soltar bruscamente la flexion contra resistencia, el brazo no frena.",
+           lines=2)
+d.fill_box("Lenguaje y otros",
+           "Palabra escandida o explosiva (disartria cerebelosa); evalua tambien dismetria ocular, pulsiones y "
+           "discronometria.", lines=2)
+
+# =====================================================================
+# 14. REFLEJOS
+# =====================================================================
+d.h1("14. Reflejos")
 d.callout("Graduacion (anota en cada reflejo)",
           [B("0"), (" ausente  |  "), B("+"), (" disminuido  |  "), B("++"), (" normal  |  "),
            B("+++"), (" exaltado  |  "), B("++++"), (" con clonus.   Registra siempre D / I.")],
@@ -247,9 +271,9 @@ d.fill_box("Patologicos",
            "Schaeffer); Hoffmann/Trommer; busca clonus (pie, rotula).", lines=2)
 
 # =====================================================================
-# 14. SIGNOS RADICULARES
+# 15. SIGNOS RADICULARES
 # =====================================================================
-d.h1("14. Signos radiculares")
+d.h1("15. Signos radiculares")
 d.fill_box("Cervicales",
            "Spurling (extiende/inclina la cabeza al lado doloroso + compresion axial) y traccion/distraccion (alivia). "
            "Explora dermatoma, miotoma y reflejo de C5 a C8.", lines=2)
@@ -262,10 +286,11 @@ d.fill_box("Lumbares",
 # =====================================================================
 d.spacer(120)
 d.callout("Nota sobre el alcance de esta plantilla",
-          ["Se incluyeron los temas que ya hemos trabajado: anamnesis completa, examen fisico general, examen mental, "
-           "pares craneales, sistema sensitivo, sistema motor, reflejos y signos radiculares. ",
-           B("Se omitieron a proposito el examen cerebeloso/coordinacion y el examen osteoarticular detallado"),
-           ", por no estar en el material visto. Si ya los vieron, avisame y los agrego."],
+          ["Incluye: anamnesis completa, examen fisico general, examen mental, pares craneales, sistema sensitivo, "
+           "sistema motor, sistema cerebeloso/coordinacion, reflejos y signos radiculares. ",
+           B("Se omitio a proposito el examen osteoarticular detallado"),
+           " (columna, rangos articulares y maniobras ortopedicas), por no estar en el material visto. "
+           "Si ya lo vieron, avisame y lo agrego."],
           color=C_GREY, fill="F0F0F2")
 d.para([(("Material de estudio para uso en la ronda; valida la tecnica con tu docente o tutor clinico. "
           "Estructura basada en una historia clinica modelo y en las guias de pares craneales y reflejos."),
