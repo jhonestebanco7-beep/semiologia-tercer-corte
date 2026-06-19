@@ -2,6 +2,30 @@
 
 Material de estudio para la materia de **Semiología Humana**.
 
+## Guía Práctica de Semiotecnia del Aparato Locomotor (columna cervical y miembro superior)
+
+Manual de exploración física **paso a paso** (estilo lista de verificación / ECOE) elaborado a
+partir del documento de clase y ampliado con bibliografía. Para cada región incluye: posición del
+paciente y del examinador, inspección, palpación, percusión (Tinel) y movilidad, hallazgos normales
+y patológicos, maniobras especiales desarrolladas una por una y **errores comunes a evitar**.
+
+Cubre: generalidades y movilidad, desviaciones varo/valgo y de la columna, columna cervical,
+hombro (inspección, palpación, movilidad, manguito), inestabilidad y luxaciones, codo, y muñeca y
+mano; además de anexos (tabla maestra de maniobras, arcos de movilidad y glosario de epónimos).
+
+Referencias: *Argente & Álvarez*, *Cediel*, *Hoppenfeld* y *Bates*.
+
+### Archivos de esta guía
+
+| Archivo | Descripción |
+|---|---|
+| `Guia_Semiotecnia_Aparato_Locomotor.pdf` | **PDF listo para leer e imprimir** (27 páginas, con recuadros de color). |
+| `Guia_Semiotecnia_Aparato_Locomotor.docx` | **Documento Word** editable, con el mismo formato y color. |
+| `Guia_Semiotecnia_Aparato_Locomotor.md` | Texto fuente en Markdown (con sintaxis de recuadros tipados). |
+| `build_guia.py` | Script (Python, **sin dependencias**) que genera el `.docx` y el `.pdf` desde el Markdown. |
+
+> Generación: `python3 build_guia.py` produce simultáneamente el `.docx` y el `.pdf`.
+
 ## Guía de Pares Craneales (V, VII, VIII, IX, X, XI y XII)
 
 Guía práctica para la exploración semiológica de los pares craneales, pensada para
