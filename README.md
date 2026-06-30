@@ -34,6 +34,8 @@ repaso rápido y glosario.
 | `Guia_Cerebelo_Sistema_Motor.md` | Texto fuente en Markdown. |
 | `Guia_Aparato_Locomotor.docx` | **Documento Word listo para imprimir** (formato y color) de semiologia del aparato locomotor (columna, hombro, codo, mano, cadera, rodilla, pie y tobillo). |
 | `Guia_Aparato_Locomotor.md` | Texto fuente en Markdown. |
+| `Guia_Examen_Sensitivo_Motor.docx` | **Documento Word listo para imprimir** (formato y color) de la exploracion sensitiva y motora del sistema nervioso. |
+| `Guia_Examen_Sensitivo_Motor.md` | Texto fuente en Markdown. |
 | `build_docx.py` | Script (Python, sin dependencias) que genera el `.docx` a partir del Markdown. Uso: `python build_docx.py <entrada.md> [salida.docx] [--compact|--spacious]`. Por defecto genera en **modo compacto** (sin saltos de página y con espaciados reducidos) para ahorrar papel al imprimir; usa `--spacious` para el diseño amplio con cada sección en página nueva. |
 
 ### Cómo descargar el documento Word
