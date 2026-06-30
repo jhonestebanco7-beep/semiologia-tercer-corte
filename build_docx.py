@@ -18,8 +18,8 @@ if len(_args) >= 1:
     SRC = _args[0]
     OUT = _args[1] if len(_args) >= 2 else os.path.splitext(SRC)[0] + ".docx"
 else:
-    SRC = os.path.join(_HERE, "Guia_Pares_Craneales_V_a_XII.md")
-    OUT = os.path.join(_HERE, "Guia_Pares_Craneales_V_a_XII.docx")
+    SRC = os.path.join(_HERE, "Guia_Reflejos_Signos_Radiculares.md")
+    OUT = os.path.join(_HERE, "Guia_Reflejos_Signos_Radiculares.docx")
 
 # ---------- Paleta de colores (didactica) ----------
 C_TITLE   = "0E5A6B"   # teal oscuro
