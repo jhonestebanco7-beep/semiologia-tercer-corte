@@ -12,13 +12,25 @@ hallazgos normales esperados y recomendaciones prácticas.
 Referencias principales: *Semiología Médica* de **Cediel** y *Semiología Médica*
 de **Argente–Álvarez**, complementadas con bibliografía actualizada.
 
+## Guía de Reflejos, Clonus y Signos Radiculares
+
+Relatoría de semiotécnica práctica para el examen práctico (ECOE / paciente /
+anfiteatro), elaborada a partir de los apuntes de clase del 10 de junio y
+complementada con Cediel, Argente–Álvarez y bibliografía neurológica (DeJong,
+Bickerstaff). Incluye: principios generales, reflejos osteotendinosos paso a
+paso, reflejos superficiales, reflejos patológicos y clonus, signos radiculares
+cervicales y lumbares, localización de la lesión (NMS vs NMI), mnemotecnias,
+repaso rápido y glosario.
+
 ### Archivos
 
 | Archivo | Descripción |
 |---|---|
 | `Guia_Pares_Craneales_V_a_XII.docx` | **Documento Word listo para imprimir** (formato y color). Descárgalo y ábrelo en Word; desde ahí puedes exportar a PDF. |
 | `Guia_Pares_Craneales_V_a_XII.md` | Texto fuente en Markdown. |
-| `build_docx.py` | Script (Python, sin dependencias) que genera el `.docx` a partir del Markdown. |
+| `Guia_Reflejos_Signos_Radiculares.docx` | **Documento Word listo para imprimir** (formato y color) de reflejos y signos radiculares. |
+| `Guia_Reflejos_Signos_Radiculares.md` | Texto fuente en Markdown. |
+| `build_docx.py` | Script (Python, sin dependencias) que genera el `.docx` a partir del Markdown. Uso: `python build_docx.py <entrada.md> [salida.docx]`. |
 
 ### Cómo descargar el documento Word
 

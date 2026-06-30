@@ -5,8 +5,16 @@ Usa solo la biblioteca estandar (zipfile) -> no requiere dependencias externas.
 """
 import re, zipfile, os, sys
 
-SRC = "/projects/sandbox/Guia_Pares_Craneales_V_a_XII.md"
-OUT = "/projects/sandbox/Guia_Pares_Craneales_V_a_XII.docx"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# Permite pasar el .md de entrada y el .docx de salida por linea de comandos:
+#   python build_docx.py <entrada.md> [salida.docx]
+# Si no se pasan argumentos, usa la guia de pares craneales por defecto.
+if len(sys.argv) >= 2:
+    SRC = sys.argv[1]
+    OUT = sys.argv[2] if len(sys.argv) >= 3 else os.path.splitext(SRC)[0] + ".docx"
+else:
+    SRC = os.path.join(_HERE, "Guia_Pares_Craneales_V_a_XII.md")
+    OUT = os.path.join(_HERE, "Guia_Pares_Craneales_V_a_XII.docx")
 
 # ---------- Paleta de colores (didactica) ----------
 C_TITLE   = "0E5A6B"   # teal oscuro
