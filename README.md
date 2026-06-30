@@ -30,7 +30,7 @@ repaso rápido y glosario.
 | `Guia_Pares_Craneales_V_a_XII.md` | Texto fuente en Markdown. |
 | `Guia_Reflejos_Signos_Radiculares.docx` | **Documento Word listo para imprimir** (formato y color) de reflejos y signos radiculares. |
 | `Guia_Reflejos_Signos_Radiculares.md` | Texto fuente en Markdown. |
-| `build_docx.py` | Script (Python, sin dependencias) que genera el `.docx` a partir del Markdown. Uso: `python build_docx.py <entrada.md> [salida.docx]`. |
+| `build_docx.py` | Script (Python, sin dependencias) que genera el `.docx` a partir del Markdown. Uso: `python build_docx.py <entrada.md> [salida.docx] [--compact|--spacious]`. Por defecto genera en **modo compacto** (sin saltos de página y con espaciados reducidos) para ahorrar papel al imprimir; usa `--spacious` para el diseño amplio con cada sección en página nueva. |
 
 ### Cómo descargar el documento Word
 

@@ -7,11 +7,16 @@ import re, zipfile, os, sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 # Permite pasar el .md de entrada y el .docx de salida por linea de comandos:
-#   python build_docx.py <entrada.md> [salida.docx]
-# Si no se pasan argumentos, usa la guia de pares craneales por defecto.
-if len(sys.argv) >= 2:
-    SRC = sys.argv[1]
-    OUT = sys.argv[2] if len(sys.argv) >= 3 else os.path.splitext(SRC)[0] + ".docx"
+#   python build_docx.py <entrada.md> [salida.docx] [--compact|--spacious]
+# Modo COMPACTO (por defecto): sin saltos de pagina y con espaciados reducidos
+# para ahorrar papel al imprimir. Usa --spacious para volver al diseno anterior
+# (cada seccion en una pagina nueva, mas aire entre elementos).
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+_flags = [a for a in sys.argv[1:] if a.startswith("--")]
+COMPACT = "--spacious" not in _flags  # compacto por defecto
+if len(_args) >= 1:
+    SRC = _args[0]
+    OUT = _args[1] if len(_args) >= 2 else os.path.splitext(SRC)[0] + ".docx"
 else:
     SRC = os.path.join(_HERE, "Guia_Pares_Craneales_V_a_XII.md")
     OUT = os.path.join(_HERE, "Guia_Pares_Craneales_V_a_XII.docx")
@@ -80,8 +85,9 @@ def quote_para(text):
            '<w:top w:val="single" w:sz="4" w:space="2" w:color="%s"/>'
            '<w:bottom w:val="single" w:sz="4" w:space="2" w:color="%s"/>'
            '<w:right w:val="single" w:sz="4" w:space="2" w:color="%s"/></w:pBdr>'
-           '<w:spacing w:before="60" w:after="60"/></w:pPr>'
-           % (C_QUOTE_BG, C_QUOTE_BAR, C_QUOTE_BAR, C_QUOTE_BAR, C_QUOTE_BAR))
+           '<w:spacing w:before="%d" w:after="%d"/></w:pPr>'
+           % (C_QUOTE_BG, C_QUOTE_BAR, C_QUOTE_BAR, C_QUOTE_BAR, C_QUOTE_BAR,
+              SP["q_before"], SP["q_after"]))
     return "<w:p>%s%s</w:p>" % (ppr, runs_xml(text))
 
 def rule_para():
@@ -172,7 +178,7 @@ def convert(md):
                 body.append(para(txt, style="Title", align="center"))
                 first_h = False
             else:
-                body.append(para(txt, style="Heading1", page_break=True))
+                body.append(para(txt, style="Heading1", page_break=not COMPACT))
             i += 1
             continue
         # Lista numerada
@@ -201,6 +207,18 @@ def convert(md):
         i += 1
     return "".join(body)
 
+# ---------- Espaciados (compacto vs amplio) ----------
+if COMPACT:
+    SP = dict(def_after=40, def_line=240, q_before=40, q_after=40,
+              title_before=40, title_after=60, title_sz=38,
+              h1_before=140, h1_after=50, h1_sz=28,
+              h2_before=90, h2_after=30, h2_sz=24)
+else:
+    SP = dict(def_after=120, def_line=264, q_before=60, q_after=60,
+              title_before=120, title_after=120, title_sz=50,
+              h1_before=280, h1_after=120, h1_sz=34,
+              h2_before=200, h2_after=80, h2_sz=26)
+
 # ---------- styles.xml ----------
 STYLES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -208,26 +226,26 @@ STYLES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
 <w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="es-ES"/>
 </w:rPr></w:rPrDefault>
-<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault>
+<w:pPrDefault><w:pPr><w:spacing w:after="{def_after}" w:line="{def_line}" w:lineRule="auto"/></w:pPr></w:pPrDefault>
 </w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/>
-<w:pPr><w:spacing w:before="120" w:after="120"/><w:jc w:val="center"/></w:pPr>
+<w:pPr><w:spacing w:before="{title_before}" w:after="{title_after}"/><w:jc w:val="center"/></w:pPr>
 <w:rPr><w:rFonts w:ascii="Calibri Light" w:hAnsi="Calibri Light"/><w:b/>
-<w:color w:val="%s"/><w:sz w:val="50"/><w:szCs w:val="50"/></w:rPr></w:style>
+<w:color w:val="{c_title}"/><w:sz w:val="{title_sz}"/><w:szCs w:val="{title_sz}"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/>
 <w:basedOn w:val="Normal"/><w:next w:val="Normal"/>
-<w:pPr><w:keepNext/><w:spacing w:before="280" w:after="120"/>
-<w:pBdr><w:bottom w:val="single" w:sz="18" w:space="4" w:color="%s"/></w:pBdr></w:pPr>
+<w:pPr><w:keepNext/><w:spacing w:before="{h1_before}" w:after="{h1_after}"/>
+<w:pBdr><w:bottom w:val="single" w:sz="18" w:space="4" w:color="{c_h1_line}"/></w:pBdr></w:pPr>
 <w:rPr><w:rFonts w:ascii="Calibri Light" w:hAnsi="Calibri Light"/><w:b/>
-<w:color w:val="%s"/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr></w:style>
+<w:color w:val="{c_h1}"/><w:sz w:val="{h1_sz}"/><w:szCs w:val="{h1_sz}"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/>
 <w:basedOn w:val="Normal"/><w:next w:val="Normal"/>
-<w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/></w:pPr>
-<w:rPr><w:b/><w:color w:val="%s"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:style>
+<w:pPr><w:keepNext/><w:spacing w:before="{h2_before}" w:after="{h2_after}"/></w:pPr>
+<w:rPr><w:b/><w:color w:val="{c_h2}"/><w:sz w:val="{h2_sz}"/><w:szCs w:val="{h2_sz}"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/>
 <w:basedOn w:val="Normal"/><w:rPr><w:i/><w:color w:val="404040"/></w:rPr></w:style>
-</w:styles>''' % (C_TITLE, C_H1_LINE, C_H1, C_H2)
+</w:styles>'''.format(c_title=C_TITLE, c_h1_line=C_H1_LINE, c_h1=C_H1, c_h2=C_H2, **SP)
 
 CONTENT_TYPES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
@@ -251,9 +269,10 @@ def main():
     with open(SRC, encoding="utf-8") as f:
         md = f.read()
     body = convert(md)
+    _mar = "720" if COMPACT else "1134"
     sect = ('<w:sectPr><w:pgSz w:w="12240" w:h="15840"/>'
-            '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" '
-            'w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>')
+            '<w:pgMar w:top="%s" w:right="%s" w:bottom="%s" w:left="%s" '
+            'w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>' % (_mar, _mar, _mar, _mar))
     document = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                 '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
                 '<w:body>%s%s</w:body></w:document>' % (body, sect))
